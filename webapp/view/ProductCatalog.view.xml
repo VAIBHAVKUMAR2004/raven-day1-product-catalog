@@ -1,0 +1,99 @@
+<mvc:View
+    controllerName="raven.day1.productcatalog.controller.ProductCatalog"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        id="productPage"
+        title="{i18n>appTitle}">
+
+        <content>
+
+            <VBox class="sapUiSmallMargin">
+
+                <SearchField
+                    id="searchField"
+                    width="100%"
+                    placeholder="{i18n>searchPlaceholder}"
+                    liveChange=".onSearch" />
+
+                <Table
+                    id="productTable"
+                    growing="true"
+                    growingThreshold="20"
+                    busyIndicatorDelay="0"
+                    noDataText="{i18n>noProducts}"
+                    items="{
+                        path: '/Products'
+                    }">
+
+                    <columns>
+
+                        <Column>
+                            <Text text="{i18n>productName}" />
+                        </Column>
+
+                        <Column>
+                            <Text text="{i18n>quantityPerUnit}" />
+                        </Column>
+
+                        <Column hAlign="End">
+                            <Text text="{i18n>unitPrice}" />
+                        </Column>
+
+                        <Column>
+                            <Text text="{i18n>unitsInStock}" />
+                        </Column>
+
+                        <Column>
+                            <Text text="{i18n>discontinued}" />
+                        </Column>
+
+                    </columns>
+
+                    <items>
+
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <Text text="{ProductName}" />
+
+                                <Text text="{QuantityPerUnit}" />
+
+                                <ObjectNumber
+                                    number="{UnitPrice}"
+                                    unit="USD" />
+
+                                <ObjectStatus
+                                    text="{
+                                        path: 'UnitsInStock',
+                                        formatter: '.formatter.formatStockText'
+                                    }"
+                                    state="{
+                                        path: 'UnitsInStock',
+                                        formatter: '.formatter.formatStockState'
+                                    }" />
+
+                                <ObjectStatus
+                                    text="{
+                                        path: 'Discontinued',
+                                        formatter: '.formatter.formatDiscontinuedText'
+                                    }" />
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
